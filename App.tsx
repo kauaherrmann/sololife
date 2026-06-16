@@ -1,20 +1,23 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { QueryProvider } from './src/app/providers/QueryProvider';
+import { AuthProvider } from './src/features/auth/context/AuthContext';
+import { AuthStack } from './src/navigation/AuthStack';
+import { navigationTheme } from './src/theme/theme';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <QueryProvider>
+      <AuthProvider>
+        <SafeAreaProvider>
+          <NavigationContainer theme={navigationTheme}>
+            <AuthStack />
+          </NavigationContainer>
+          <StatusBar style="light" />
+        </SafeAreaProvider>
+      </AuthProvider>
+    </QueryProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
